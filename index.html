@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hyper Scripts - Itens para Servidor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        .background-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.15;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        header {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 255, 255, 0.3);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(45deg, #00ffff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(45deg, #00ffff, #ff00ff);
+            transition: width 0.3s;
+        }
+
+        nav ul li a:hover::after,
+        nav ul li a.active::after {
+            width: 100%;
+        }
+
+        /* Seções */
+        .section {
+            display: none;
+            padding: 60px 0;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        h2 {
+            font-size: 36px;
+            margin-bottom: 40px;
+            text-align: center;
+            background: linear-gradient(45deg, #00ffff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Grid de Produtos */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 20px 0;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0, 255, 255, 0.5);
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.2);
+        }
+
+        .product-image {
+            height: 200px;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: linear-gradient(45deg, transparent, rgba(0, 255, 255, 0.1), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .product-emoji {
+            font-size: 80px;
+            z-index: 1;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-name {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #00ffff;
+        }
+
+        .product-description {
+            color: #cccccc;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .product-price {
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(45deg, #00ffff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .btn-buy {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(45deg, #ff00ff, #00ffff);
+            border: none;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 15px;
+        }
+
+        .btn-buy:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(255, 0, 255, 0.5);
+        }
+
+        /* Página Sobre */
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        .about-content p {
+            margin-bottom: 20px;
+            color: #cccccc;
+        }
+
+        /* Página Contato */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #00ffff;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            color: white;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, #ff00ff, #00ffff);
+            border: none;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-submit:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(255, 0, 255, 0.5);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(0, 255, 255, 0.3);
+            margin-top: 40px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #1a1a2e;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 400px;
+            border: 2px solid rgba(0, 255, 255, 0.5);
+            animation: modalIn 0.3s ease;
+        }
+
+        @keyframes modalIn {
+            from {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .modal h3 {
+            color: #00ffff;
+            margin-bottom: 15px;
+        }
+
+        .modal p {
+            color: #cccccc;
+            margin-bottom: 20px;
+        }
+
+        .btn-close {
+            padding: 10px 30px;
+            background: linear-gradient(45deg, #ff00ff, #00ffff);
+            border: none;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-overlay"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">HYPER SCRIPTS</div>
+                <nav>
+                    <ul>
+                        <li><a href="#home" class="nav-link active" onclick="showSection('home')">Home</a></li>
+                        <li><a href="#products" class="nav-link" onclick="showSection('products')">Produtos</a></li>
+                        <li><a href="#about" class="nav-link" onclick="showSection('about')">Sobre</a></li>
+                        <li><a href="#contact" class="nav-link" onclick="showSection('contact')">Contato</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <div class="container">
+        <!-- Home -->
+        <div id="home" class="section active">
+            <h2>Bem-vindo à Hyper Scripts</h2>
+            <div class="about-content">
+                <p>🚀 Os melhores scripts e itens para seu servidor! Qualidade, segurança e performance garantidas.</p>
+                <p>✨ Explore nossa coleção de produtos premium e transforme seu servidor hoje mesmo.</p>
+            </div>
+            <div style="text-align: center; margin-top: 40px;">
+                <button class="btn-buy" style="width: auto; padding: 15px 40px;" onclick="showSection('products')">
+                    Ver Produtos →
+                </button>
+            </div>
+        </div>
+
+        <!-- Produtos -->
+        <div id="products" class="section">
+            <h2>Nossos Produtos</h2>
+            <div class="products-grid">
+                <div class="product-card" onclick="buyProduct('VIP Pass', 29.99)">
+                    <div class="product-image">
+                        <div class="product-emoji">👑</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">VIP Pass</div>
+                        <div class="product-description">Acesso VIP completo com benefícios exclusivos, comandos especiais e muito mais!</div>
+                        <div class="product-price">R$ 29,99</div>
+                        <button class="btn-buy" onclick="event.stopPropagation(); buyProduct('VIP Pass', 29.99)">Comprar</button>
+                    </div>
+                </div>
+
+                <div class="product-card" onclick="buyProduct('Kit Starter', 49.99)">
+                    <div class="product-image">
+                        <div class="product-emoji">🎒</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Kit Starter</div>
+                        <div class="product-description">Kit inicial completo com armas, ferramentas e recursos para começar sua jornada.</div>
+                        <div class="product-price">R$ 49,99</div>
+                        <button class="btn-buy" onclick="event.stopPropagation(); buyProduct('Kit Starter', 49.99)">Comprar</button>
+                    </div>
+                </div>
+
+                <div class="product-card" onclick="buyProduct('Mega Coins', 99.99)">
+                    <div class="product-image">
+                        <div class="product-emoji">💰</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Mega Coins</div>
+                        <div class="product-description">Pacote com 10.000 coins para usar em todas as lojas do servidor!</div>
+                        <div class="product-price">R$ 99,99</div>
+                        <button class="btn-buy" onclick="event.stopPropagation(); buyProduct('Mega Coins', 99.99)">Comprar</button>
+                    </div>
+                </div>
+
+                <div class="product-card" onclick="buyProduct('Fly Pass', 19.99)">
+                    <div class="product-image">
+                        <div class="product-emoji">🦅</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Fly Pass</div>
+                        <div class="product-description">Habilite o modo de voo em qualquer área do servidor por 30 dias!</div>
+                        <div class="product-price">R$ 19,99</div>
+                        <button class="btn-buy" onclick="event.stopPropagation(); buyProduct('Fly Pass', 19.99)">Comprar</button>
+                    </div>
+                </div>
+
+                <div class="product-card" onclick="buyProduct('Kit Builder', 39.99)">
+                    <div class="product-image">
+                        <div class="product-emoji">🏗️</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Kit Builder</div>
+                        <div class="product-description">Todos os blocos e ferramentas necessárias para construções épicas!</div>
+                        <div class="product-price">R$ 39,99</div>
+                        <button class="btn-buy" onclick="event.stopPropagation(); buyProduct('Kit Builder', 39.99)">Comprar</button>
+                    </div>
+                </div>
+
+                <div class="product-card" onclick="buyProduct('Tag Colorida', 14.99)">
+                    <div class="product-image">
+                        <div class="product-emoji">🎨</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Tag Colorida</div>
+                        <div class="product-description">Personalize seu nome com cores e efeitos exclusivos no chat!</div>
+                        <div class="product-price">R$ 14,99</div>
+                        <button class="btn-buy" onclick="event.stopPropagation(); buyProduct('Tag Colorida', 14.99)">Comprar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sobre -->
+        <div id="about" class="section">
+            <h2>Sobre Nós</h2>
+            <div class="about-content">
+                <p>🌟 A Hyper Scripts nasceu da paixão por criar experiências únicas em servidores. Somos uma equipe dedicada a desenvolver os melhores scripts e itens para sua comunidade.</p>
+                
+                <p>💎 Nossa missão é fornecer produtos de alta qualidade que transformem completamente a experiência dos jogadores, oferecendo diversão, exclusividade e valor real.</p>
+                
+                <p>⚡ Com mais de 5 anos de experiência no mercado, já atendemos mais de 10.000 clientes satisfeitos em todo o Brasil.</p>
+                
+                <p>🛡️ Todos os nossos produtos são testados e garantidos. Suporte 24/7 para qualquer dúvida ou problema.</p>
+
+                <div style="display: flex; gap: 30px; justify-content: center; margin-top: 40px; flex-wrap: wrap;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 48px;">🚀</div>
+                        <div style="color: #00ffff; font-size: 24px; font-weight: bold;">10k+</div>
+                        <div style="color: #cccccc;">Clientes</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 48px;">⭐</div>
+                        <div style="color: #00ffff; font-size: 24px; font-weight: bold;">4.9/5</div>
+                        <div style="color: #cccccc;">Avaliação</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 48px;">💼</div>
+                        <div style="color: #00ffff; font-size: 24px; font-weight: bold;">50+</div>
+                        <div style="color: #cccccc;">Produtos</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contato -->
+        <div id="contact" class="section">
+            <h2>Entre em Contato</h2>
+            <div class="contact-form">
+                <form onsubmit="handleSubmit(event)">
+                    <div class="form-group">
+                        <label for="name">Nome</label>
+                        <input type="text" id="name" required placeholder="Seu nome completo">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required placeholder="seu@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="discord">Discord</label>
+                        <input type="text" id="discord" placeholder="SeuUsuario#0000">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Mensagem</label>
+                        <textarea id="message" required placeholder="Como podemos ajudar?"></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Enviar Mensagem</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2024 Hyper Scripts - Todos os direitos reservados</p>
+        <p style="color: #00ffff; margin-top: 10px;">Desenvolvido com 💜 para sua comunidade</p>
+    </footer>
+
+    <!-- Modal de Compra -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <h3 id="modalTitle">Produto Adicionado!</h3>
+            <p id="modalMessage"></p>
+            <button class="btn-close" onclick="closeModal()">Fechar</button>
+        </div>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // Remove active de todas as seções
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active de todos os links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Adiciona active na seção selecionada
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Adiciona active no link correspondente
+            event.target.classList.add('active');
+            
+            // Scroll suave para o topo
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function buyProduct(productName, price) {
+            const modal = document.getElementById('modal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalMessage = document.getElementById('modalMessage');
+            
+            modalTitle.textContent = '🎉 Produto Selecionado!';
+            modalMessage.textContent = `Você selecionou: ${productName} - R$ ${price.toFixed(2)}\n\nEntre em contato pelo Discord para finalizar a compra!`;
+            
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            
+            const modal = document.getElementById('modal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalMessage = document.getElementById('modalMessage');
+            
+            modalTitle.textContent = '✅ Mensagem Enviada!';
+            modalMessage.textContent = `Obrigado ${name}! Responderemos em breve no email: ${email}`;
+            
+            modal.classList.add('active');
+            
+            // Limpa o formulário
+            event.target.reset();
+        }
+
+        // Fechar modal clicando fora
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
